@@ -1,121 +1,158 @@
 
 :root {
-  --c1:  #3CB371; 
-  --c2:  #cadaca;
-  --linkCol:  #3CB3A1; 
-  --linkClCol:  #5C9381; 
-  --linkHoCol:  #AB8391; 
-  --textCol:  #000a00;
-	--bg-col:#1f0011;
-	--txt-col:#33ff11;
-	--border-col:#00ff00;
-	--content-bg-col:#664400;
+    --c1: #3CB371;
+    --c2: #cadaca;
+    --linkCol: #3CB3A1;
+    --linkClCol: #5C9381;
+    --linkHoCol: #AB8391;
+    --textCol: #000a00;
+    --bg-col: #1f0011;
+    --txt-col: #33ff11;
+    --border-col: #00ff00;
+    --content-bg-col: #664400;
 }
-p {
-	color: var(--textCol);
-} 
-a:link {color: var(--linkCol);}
-a:visited {color: var(--linkClCol);}
-a:hover {color: var(--linkHoCol);}
-.main-img {
-  border: .6em solid var(--c1);
-  margin:.6em .6em;
-}
-.main-box {
-  background-color: var(--c2);
-  width: 60%;
-  min-width: 15em;
-  border: 1em solid var(--c1);
-  padding: 1em;
-  margin: 2em;
-     margin-left:auto;
-    margin-right:auto;
-  text-align: center;
-  margin:8em auto;
-}
- 
+
+/* Page layout */
+
 html, body {
-	margin: 0 auto;
+    margin: 0;
 }
 
-html {background-color: var(--bg-col);}
+html {
+    background-color: var(--bg-col);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Text and links */
+
+p {
+    color: var(--textCol);
+}
+
+a:link {
+    color: var(--linkCol);
+}
+
+a:visited {
+    color: var(--linkClCol);
+}
+
+a:hover {
+    color: var(--linkHoCol);
+}
+
+/* Main container */
+
+.main-box {
+    display: flow-root;
+    background-color: var(--c2);
+    width: 60%;
+    min-width: 15em;
+    border: 1em solid var(--c1);
+    padding: 1em;
+    margin: 8em auto;
+    text-align: center;
+}
+
+.main-img {
+    border: .6em solid var(--c1);
+    margin: .6em;
+}
+
+/* Content */
+
 .content {
-   margin: 1em 1em;
-	border: 3px solid var(--border-col);;
-	padding: 10px;
-	text-align: center;
-	color:var(--txt-col);
-	background-color: var(--content-bg-col);
+    margin: 1em;
+    border: 3px solid var(--border-col);
+    padding: 10px;
+    text-align: center;
+    color: var(--txt-col);
+    background-color: var(--content-bg-col);
 }
 
-.content.img{
-margin-top:2%;
-margin-bottom:auto;
+.content.img {
+    margin-top: 2%;
+    margin-bottom: auto;
 }
+
 .content.img.right {
-margin-right:5%; 
-margin-left:1%;
+    margin-right: 5%;
+    margin-left: 1%;
 }
+
 .content.img.left {
-margin-right:1%; 
-margin-left:5%;
+    margin-right: 1%;
+    margin-left: 5%;
 }
+
 .content.top {
-   border-bottom: 0px;
+    border-bottom: 0;
 }
+
 .content.bottom {
-   border-top: 0px;
+    border-top: 0;
 }
-.content.mid{
-   border-bottom: 0px;
-   border-top: 0px;
-}
- .head {
-	 position: fixed;
-	 top: 0px;
-	 left 0px;
-	 margin: 0px 0px;
-	 width: 100%;
-	 padding: 0px;
-	 text-align: center;
- }
- .headTab{
-table-layout: fixed;
-	 width: 100%;
-	 margin: 0px auto;
-	 padding: 0px;
- }
- .headTh{
-	 padding: 0px;
-	 text-align: center;
-	 margin: 0 auto;
-	 border: 1x solid var(--border-col);;
-	 color:var(--txt-col);
-	 background-color: var(--content-bg-col);
- }
 
- /*top banner*/
+.content.mid {
+    border-bottom: 0;
+    border-top: 0;
+}
+
+/* Header */
+
+.head {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+.headTab {
+    table-layout: fixed;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.headTh {
+    padding: 0;
+    text-align: center;
+    margin: 0 auto;
+    border: 1px solid var(--border-col);
+    color: var(--txt-col);
+    background-color: var(--content-bg-col);
+}
+
+/* Top banner */
+
 .top_link {
-  color: var(--c2);
+    color: var(--c2);
 }
-.head-th{
-  border-left: 2px solid var(--c2);
-  border-right: 2px solid var(--c2);;
-  color: var(--c2);
+
+.head-th {
+    border-left: 2px solid var(--c2);
+    border-right: 2px solid var(--c2);
+    color: var(--c2);
 }
-.head-th:first-child {
-  border-left: 0px solid black;
-  border-right: 0px solid black;
-}
+
+.head-th:first-child,
 .head-th:last-child {
-  border-left: 0px solid black;
-  border-right: 0px solid black;
-}
-.head-tbl table, th, td {
-  border-collapse: collapse;
+    border-left: 0;
+    border-right: 0;
 }
 
-
-
-
-
+.head-tbl {
+    border-collapse: collapse;
+}
