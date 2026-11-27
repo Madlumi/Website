@@ -156,3 +156,21 @@ a:hover {
 .head-tbl {
     border-collapse: collapse;
 }
+/* Allow navigation buttons to wrap */
+.head-tbl,
+.head-tbl tbody {
+    display: block;
+}
+
+.head-tbl tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.head-th {
+    flex: 1 1 auto;
+    padding: .25em .5em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
