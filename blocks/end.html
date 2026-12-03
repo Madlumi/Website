@@ -1,4 +1,44 @@
 
+<script>
+if (window.TOC) {
+    const main = document.querySelector(".main-box");
+    const headings = main.querySelectorAll("h1,h2,h3,h4,h5,h6");
+    const toc = document.createElement("nav");
+
+    toc.className = "toc";
+    toc.innerHTML = `
+<button type="button" aria-expanded="false" ><b>TOC ▾</b></button>
+        <div class="toc-links" style="color:var(--c1)"><b>Contents</b></div>
+    `;
+
+    const btn = toc.querySelector("button");
+    const links = toc.querySelector(".toc-links");
+
+    function setOpen(open) {
+        toc.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open);
+    }
+
+    btn.onclick = () => setOpen(!toc.classList.contains("open"));
+
+    headings.forEach((h, i) => {
+        if (!h.id) h.id = "section-" + i;
+
+        const title = h.cloneNode(true);
+        title.querySelectorAll("small").forEach(s => s.remove());
+
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = title.textContent.trim();
+        a.style.paddingLeft = (Number(h.tagName[1])-1)*0.8 + "em";
+        a.onclick = () => setOpen(false);
+        links.appendChild(a);
+    });
+
+    if (headings.length > 1)
+        main.before(toc);
+}
+</script>
 </div>
 
 <footer style="background-color:var(--c1); padding:0;">

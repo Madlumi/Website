@@ -12,6 +12,31 @@
     --content-bg-col: #664400;
 }
 
+:is(h1, h2, h3, h4, h5, h6) {
+    color: var(--c1);
+}
+
+h3 {
+    position: relative;
+}
+
+h3 > small {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    font-size: 0.75rem;
+    font-weight: normal;
+    line-height: 1;
+    color: var(--c1);
+    margin: 0;
+}
+
+h3 + small + p {
+    margin-top: calc(1.17em - 0.75em);
+}
+
+
 /* Page layout */
 
 html, body {
@@ -173,4 +198,82 @@ a:hover {
     padding: .25em .5em;
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+h3:has(+ small) {
+    margin-bottom: 0;
+}
+
+h3 + small {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1;
+    color: var(--c1);
+    margin: 0;
+}
+small {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1;
+    color: var(--c1);
+    margin: 0;
+}
+:is(h1,h2,h3,h4,h5,h6) {
+    scroll-margin-top: 5rem;
+}
+.toc {
+    position: fixed;
+    top: 8rem;
+    right: calc(80% + 2.5rem);
+    max-width: calc(20% - 3rem);
+    max-height: 75vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: var(--c2);
+    border: .5em solid var(--c1);
+    padding: .6em;
+    text-align: left;
+    font-size: .85em;
+    z-index: 100;
+}
+
+.toc a {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toc button {
+    display: none;
+    background: var(--c1);
+    color: var(--c2);
+    border: 0;
+    padding: .5em;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Narrow windows */
+@media (max-width: 800px) {
+    .toc {
+        left: .5rem;
+        right: auto;
+        max-width: calc(100% - 1rem);
+        padding: 0;
+    }
+
+    .toc button {
+        display: block;
+        width: 100%;
+    }
+
+    .toc-links {
+        display: none;
+        padding: .6em;
+    }
+
+    .toc.open .toc-links {
+        display: block;
+    }
 }
